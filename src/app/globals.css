@@ -1,0 +1,141 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --radius: 0.65rem;
+
+  /* Pak Fertilizer design tokens — earthy agri-industry palette */
+  --color-forest: #1f3d2b; /* deep forest — primary/headers */
+  --color-forest-light: #2b5039;
+  --color-leaf: #4a6741; /* leaf green — secondary */
+  --color-wheat: #f6f1e4; /* warm cream — base background */
+  --color-wheat-dim: #eee7d3;
+  --color-soil: #8c5a3c; /* terracotta — dividers/cards */
+  --color-soil-dark: #6e4530;
+  --color-amber: #d98e2c; /* the one live accent — CTAs */
+  --color-amber-dark: #b87418;
+  --color-ink: #1a1a16; /* near-black text */
+
+  --background: var(--color-wheat);
+  --foreground: var(--color-ink);
+  --card: #ffffff;
+  --card-foreground: var(--color-ink);
+  --popover: #ffffff;
+  --popover-foreground: var(--color-ink);
+  --primary: var(--color-forest);
+  --primary-foreground: var(--color-wheat);
+  --secondary: var(--color-wheat-dim);
+  --secondary-foreground: var(--color-forest);
+  --muted: var(--color-wheat-dim);
+  --muted-foreground: #6b6a5f;
+  --accent: var(--color-amber);
+  --accent-foreground: var(--color-ink);
+  --destructive: #b3402a;
+  --border: #e2ddc8;
+  --input: #e2ddc8;
+  --ring: var(--color-leaf);
+  --sidebar: var(--color-forest);
+  --sidebar-foreground: var(--color-wheat);
+  --sidebar-primary: var(--color-amber);
+  --sidebar-primary-foreground: var(--color-ink);
+  --sidebar-accent: var(--color-forest-light);
+  --sidebar-accent-foreground: var(--color-wheat);
+  --sidebar-border: var(--color-forest-light);
+  --sidebar-ring: var(--color-amber);
+}
+
+.dark {
+  --background: #14231a;
+  --foreground: var(--color-wheat);
+  --card: #1b2e21;
+  --card-foreground: var(--color-wheat);
+  --popover: #1b2e21;
+  --popover-foreground: var(--color-wheat);
+  --primary: var(--color-amber);
+  --primary-foreground: var(--color-ink);
+  --secondary: #223a29;
+  --secondary-foreground: var(--color-wheat);
+  --muted: #223a29;
+  --muted-foreground: #a9ad9d;
+  --accent: var(--color-amber);
+  --accent-foreground: var(--color-ink);
+  --destructive: #c65a3f;
+  --border: #2a4331;
+  --input: #2a4331;
+  --ring: var(--color-amber);
+  --sidebar: #14231a;
+  --sidebar-foreground: var(--color-wheat);
+  --sidebar-primary: var(--color-amber);
+  --sidebar-primary-foreground: var(--color-ink);
+  --sidebar-accent: #223a29;
+  --sidebar-accent-foreground: var(--color-wheat);
+  --sidebar-border: #2a4331;
+  --sidebar-ring: var(--color-amber);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-forest: var(--color-forest);
+  --color-forest-light: var(--color-forest-light);
+  --color-leaf: var(--color-leaf);
+  --color-wheat: var(--color-wheat);
+  --color-wheat-dim: var(--color-wheat-dim);
+  --color-soil: var(--color-soil);
+  --color-soil-dark: var(--color-soil-dark);
+  --color-amber: var(--color-amber);
+  --color-amber-dark: var(--color-amber-dark);
+  --color-ink: var(--color-ink);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --font-display: var(--font-fraunces);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-plex-mono);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+  }
+}
