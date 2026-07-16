@@ -1,6 +1,6 @@
 # Pak Fertilizer — Redesign + Admin Panel
 
-Modern rebuild of zamoraag.com/fertilizer with a full product management backend.
+Full-featured product management backend for Pak Fertilizer.
 
 ## Stack
 

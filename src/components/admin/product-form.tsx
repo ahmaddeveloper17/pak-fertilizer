@@ -173,11 +173,11 @@ export function ProductForm({ initial }: { initial?: ProductFormInitialValues })
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="grid gap-6 lg:grid-cols-3">
         <div className="grid gap-6 lg:col-span-2">
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-base">Basic details</CardTitle>
+          <Card className="border-ink/10 shadow-sm">
+            <CardHeader className="border-b border-ink/10 bg-forest/5 px-5 py-4">
+              <CardTitle className="text-base text-forest">Basic details</CardTitle>
             </CardHeader>
-            <CardContent className="grid gap-4">
+            <CardContent className="grid gap-4 p-5">
               <FormField
                 control={form.control}
                 name="name"
@@ -186,7 +186,7 @@ export function ProductForm({ initial }: { initial?: ProductFormInitialValues })
                     <FormLabel>Product name</FormLabel>
                     <FormControl>
                       <Input
-                        placeholder="e.g. Zamora NPK 20-20-20"
+                        placeholder="e.g. Pak Fertilizer NPK 20-20-20"
                         {...field}
                         onChange={(e) => {
                           field.onChange(e);
@@ -206,7 +206,7 @@ export function ProductForm({ initial }: { initial?: ProductFormInitialValues })
                     <FormLabel>Slug (URL)</FormLabel>
                     <FormControl>
                       <Input
-                        placeholder="zamora-npk-20-20-20"
+                        placeholder="pak-fertilizer-npk-20-20-20"
                         {...field}
                         onChange={(e) => {
                           setSlugTouched(true);
@@ -259,11 +259,11 @@ export function ProductForm({ initial }: { initial?: ProductFormInitialValues })
             </CardContent>
           </Card>
 
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-base">Composition &amp; NPK</CardTitle>
+          <Card className="border-ink/10 shadow-sm">
+            <CardHeader className="border-b border-ink/10 bg-forest/5 px-5 py-4">
+              <CardTitle className="text-base text-forest">Composition &amp; NPK</CardTitle>
             </CardHeader>
-            <CardContent className="grid gap-4">
+            <CardContent className="grid gap-4 p-5">
               <FormField
                 control={form.control}
                 name="composition"
@@ -277,7 +277,7 @@ export function ProductForm({ initial }: { initial?: ProductFormInitialValues })
                   </FormItem>
                 )}
               />
-              <div className="grid grid-cols-3 gap-3">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                 <FormField
                   control={form.control}
                   name="npkN"
@@ -321,11 +321,11 @@ export function ProductForm({ initial }: { initial?: ProductFormInitialValues })
             </CardContent>
           </Card>
 
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-base">Crop suitability &amp; packaging</CardTitle>
+          <Card className="border-ink/10 shadow-sm">
+            <CardHeader className="border-b border-ink/10 bg-forest/5 px-5 py-4">
+              <CardTitle className="text-base text-forest">Crop suitability &amp; packaging</CardTitle>
             </CardHeader>
-            <CardContent className="grid gap-4">
+            <CardContent className="grid gap-4 p-5">
               <div className="grid gap-2">
                 <Label>Crop suitability</Label>
                 <div className="flex gap-2">
@@ -396,11 +396,11 @@ export function ProductForm({ initial }: { initial?: ProductFormInitialValues })
         </div>
 
         <div className="grid gap-6">
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-base">Images</CardTitle>
+          <Card className="border-ink/10 shadow-sm">
+            <CardHeader className="border-b border-ink/10 bg-forest/5 px-5 py-4">
+              <CardTitle className="text-base text-forest">Images</CardTitle>
             </CardHeader>
-            <CardContent className="grid gap-3">
+            <CardContent className="grid gap-3 p-5">
               <div className="grid grid-cols-3 gap-2">
                 {images.map((url) => (
                   <div key={url} className="relative aspect-square overflow-hidden rounded-md border">
@@ -434,11 +434,11 @@ export function ProductForm({ initial }: { initial?: ProductFormInitialValues })
             </CardContent>
           </Card>
 
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-base">Pricing &amp; status</CardTitle>
+          <Card className="border-ink/10 shadow-sm">
+            <CardHeader className="border-b border-ink/10 bg-forest/5 px-5 py-4">
+              <CardTitle className="text-base text-forest">Pricing &amp; status</CardTitle>
             </CardHeader>
-            <CardContent className="grid gap-4">
+            <CardContent className="grid gap-4 p-5">
               <FormField
                 control={form.control}
                 name="price"

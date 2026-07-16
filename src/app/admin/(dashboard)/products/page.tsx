@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { ProductsTable, type AdminProductRow } from "@/components/admin/products-table";
 import { Plus } from "lucide-react";
 
-export const dynamic = "force-dynamic";
+
 
 export default async function AdminProductsPage() {
   await connectDB();
@@ -26,10 +26,10 @@ export default async function AdminProductsPage() {
     <div className="grid gap-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-display font-semibold">Products</h1>
+          <h1 className="text-2xl font-display font-semibold text-ink">Products</h1>
           <p className="text-sm text-muted-foreground">{rows.length} total</p>
         </div>
-        <Button asChild variant="accent">
+        <Button asChild className="bg-amber text-ink hover:bg-amber/90">
           <Link href="/admin/products/new">
             <Plus className="size-4" /> Add product
           </Link>

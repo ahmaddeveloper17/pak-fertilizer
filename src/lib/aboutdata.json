@@ -1,0 +1,177 @@
+{
+  "company": {
+    "name": "Pak Fertilizer",
+    "tagline": "Growing Together, Nourishing the Future",
+    "email": "info@pakfertilizer.com",
+    "location": "Pakistan",
+    "established": 2002,
+    "registered": 2012
+  },
+  "hero": {
+    "title": "Pak Fertilizer",
+    "subtitle": "Providing innovative, high-quality fertilizer solutions for modern agriculture.",
+    "highlights": [
+      {
+        "title": "Innovative Solutions",
+        "icon": "innovation"
+      },
+      {
+        "title": "Premium Quality",
+        "icon": "quality"
+      },
+      {
+        "title": "Better Yield",
+        "icon": "yield"
+      },
+      {
+        "title": "Sustainable Future",
+        "icon": "sustainability"
+      }
+    ]
+  },
+  "about": {
+    "sectionTitle": "About Company",
+    "description": [
+      "Pak Fertilizer Company was established in 2002 with the aim of producing high-quality fertilizers and plant nutrition products for modern agriculture.",
+      "For more than twenty years, the company has researched and developed innovative liquid and powdered fertilizers, NPK fertilizers, macro and micro nutrients, humic extracts, amino acid products, organic fertilizers, and plant growth regulators.",
+      "Our mission is to provide farmers with reliable, innovative, and environmentally friendly solutions that improve crop productivity and soil health."
+    ]
+  },
+  "mission": {
+    "sectionTitle": "Our Mission",
+    "description": "To lead the agricultural industry by developing innovative fertilizer products and technical solutions that improve crop performance, reduce environmental impact, and maximize farmers' profitability while delivering exceptional customer satisfaction."
+  },
+  "vision": {
+    "sectionTitle": "Our Vision",
+    "description": "To become one of the leading fertilizer manufacturers by continuously innovating sustainable agricultural solutions that improve food production and protect the environment."
+  },
+  "products": {
+    "sectionTitle": "Our Products",
+    "categories": [
+      "Liquid Fertilizers",
+      "Powder Fertilizers",
+      "NPK Fertilizers",
+      "Organic Fertilizers",
+      "Amino Acid Fertilizers",
+      "Humic Acid Products",
+      "Plant Growth Regulators",
+      "Macro Nutrients",
+      "Micro Nutrients",
+      "Specialty Crop Nutrition Products"
+    ]
+  },
+  "researchDevelopment": {
+    "sectionTitle": "Research & Development",
+    "description": [
+      "Our experienced R&D team continuously develops innovative agricultural solutions.",
+      "We perform laboratory testing and field trials to validate product performance.",
+      "Research focuses on improving crop yield, reducing production costs, and ensuring environmental sustainability.",
+      "Technical data from research supports product development and commercial launches."
+    ]
+  },
+  "quality": {
+    "sectionTitle": "Quality Assurance",
+    "description": [
+      "Quality is our highest priority throughout the manufacturing process.",
+      "Premium raw materials are carefully selected for every product.",
+      "Advanced laboratory testing is performed during every production stage.",
+      "Every package includes batch identification for traceability and quality assurance.",
+      "Strict quality control ensures consistent product performance."
+    ]
+  },
+  "technicalSupport": {
+    "sectionTitle": "Technical Support",
+    "description": [
+      "Our technical experts work closely with dealers, distributors, and farmers.",
+      "We provide crop-specific recommendations based on soil and weather conditions.",
+      "Our team offers technical guidance to maximize crop productivity and profitability.",
+      "Customer relationships are built on trust, collaboration, and continuous support."
+    ]
+  },
+  "manufacturing": {
+    "sectionTitle": "Manufacturing Excellence",
+    "description": [
+      "Modern production facilities equipped with advanced technology.",
+      "Highly skilled manufacturing professionals.",
+      "International quality standards followed throughout production.",
+      "Continuous process improvement for consistent product quality."
+    ]
+  },
+  "patents": {
+    "sectionTitle": "Innovation & Patents",
+    "description": "Our experienced R&D team has developed proprietary fertilizer technologies, including patented humic acid organic fertilizer formulations that have achieved success in domestic and international markets."
+  },
+  "strengths": {
+    "sectionTitle": "Our Strengths",
+    "items": [
+      "High Quality Raw Materials",
+      "Advanced Production Technology",
+      "Strict Quality Control",
+      "Experienced & Skilled Team",
+      "Farmer-Focused Solutions",
+      "Environmentally Friendly Products"
+    ]
+  },
+  "coreValues": {
+    "sectionTitle": "Our Core Values",
+    "values": [
+      {
+        "title": "Quality",
+        "description": "Committed to excellence in every product."
+      },
+      {
+        "title": "Innovation",
+        "description": "Continuously improving through research and technology."
+      },
+      {
+        "title": "Sustainability",
+        "description": "Protecting the environment for future generations."
+      },
+      {
+        "title": "Trust",
+        "description": "Building long-term relationships with farmers and partners."
+      }
+    ]
+  },
+  "features": {
+    "sectionTitle": "Why Choose Us",
+    "items": [
+      "20+ Years of Industry Experience",
+      "Advanced Research & Development",
+      "Premium Quality Products",
+      "Modern Manufacturing Facilities",
+      "Technical Support for Farmers",
+      "Innovative Crop Nutrition Solutions",
+      "Environmentally Responsible Products",
+      "Nationwide Distribution Network"
+    ]
+  },
+  "timeline": {
+    "sectionTitle": "Company Milestones",
+    "events": [
+      {
+        "year": 2002,
+        "title": "Company Established",
+        "description": "Started manufacturing high-quality fertilizer products."
+      },
+      {
+        "year": 2012,
+        "title": "SECP Registration",
+        "description": "Officially registered and expanded nationwide."
+      },
+      {
+        "year": "Present",
+        "title": "Continuous Innovation",
+        "description": "Serving thousands of farmers with innovative agricultural solutions."
+      }
+    ]
+  },
+  "philosophy": {
+    "sectionTitle": "Our Philosophy",
+    "description": "We believe in helping, listening, and sharing knowledge with farmers while providing reliable, innovative, and sustainable agricultural solutions."
+  },
+  "callToAction": {
+    "title": "Growing Together, Nourishing the Future",
+    "description": "Partner with Pak Fertilizer Company to achieve healthier crops, higher yields, and sustainable farming."
+  }
+}

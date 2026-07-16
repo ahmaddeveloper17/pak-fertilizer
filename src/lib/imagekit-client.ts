@@ -19,7 +19,7 @@ export async function uploadToImageKit(file: File): Promise<UploadedImage> {
     expire,
     signature,
     publicKey,
-    folder: "/zamora-ag/products",
+    folder: "/pak-fertilizer/products",
     useUniqueFileName: true,
   });
 

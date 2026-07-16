@@ -1,14 +1,9 @@
 "use client";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { signOut } from "next-auth/react";
-import {
-  LayoutDashboard,
-  Sprout,
-  LogOut,
-  Leaf,
-  ExternalLink,
-} from "lucide-react";
+import { LayoutDashboard, Sprout, LogOut } from "lucide-react";
 import {
   Sidebar,
   SidebarContent,
@@ -19,6 +14,7 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
+  useSidebar,
 } from "@/components/ui/sidebar";
 
 const navItems = [
@@ -28,23 +24,36 @@ const navItems = [
 
 export function AppSidebar() {
   const pathname = usePathname();
+  const { state } = useSidebar();
+  const collapsed = state === "collapsed";
 
   return (
     <Sidebar>
-      <SidebarHeader>
-        <div className="flex items-center gap-2 px-2 py-1.5">
-          <div className="flex size-8 shrink-0 items-center justify-center rounded-md bg-amber text-ink">
-            <Leaf className="size-4" />
+      <SidebarHeader className={collapsed ? "p-2" : "p-3"}>
+        <div
+          className={`flex items-center ${collapsed ? "justify-center" : "gap-2"}`}
+        >
+          <div className="relative size-8 shrink-0 overflow-hidden rounded-md">
+            <Image
+              src="/logo.jpeg"
+              alt="Pak Fertilizer"
+              fill
+              className="object-cover"
+            />
           </div>
-          <div className="leading-tight">
-            <p className="text-sm font-semibold font-display">Pak Fertilizer</p>
-            <p className="text-xs text-sidebar-foreground/60">Admin Panel</p>
-          </div>
+          {!collapsed && (
+            <div className="leading-tight">
+              <p className="text-sm font-semibold font-display">
+                Pak Fertilizer
+              </p>
+              <p className="text-xs text-sidebar-foreground/60">Admin Panel</p>
+            </div>
+          )}
         </div>
       </SidebarHeader>
       <SidebarContent>
         <SidebarGroup>
-          <SidebarGroupLabel>Menu</SidebarGroupLabel>
+          {!collapsed && <SidebarGroupLabel>Menu</SidebarGroupLabel>}
           <SidebarMenu>
             {navItems.map((item) => (
               <SidebarMenuItem key={item.url}>
@@ -55,19 +64,11 @@ export function AppSidebar() {
                 >
                   <Link href={item.url}>
                     <item.icon className="size-4" />
-                    <span>{item.title}</span>
+                    {!collapsed && <span>{item.title}</span>}
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
             ))}
-            <SidebarMenuItem>
-              <SidebarMenuButton asChild tooltip="View live site">
-                <Link href="/" target="_blank">
-                  <ExternalLink className="size-4" />
-                  <span>View site</span>
-                </Link>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
           </SidebarMenu>
         </SidebarGroup>
       </SidebarContent>
@@ -78,7 +79,7 @@ export function AppSidebar() {
               onClick={() => signOut({ callbackUrl: "/admin/login" })}
             >
               <LogOut className="size-4" />
-              <span>Log out</span>
+              {!collapsed && <span>Log out</span>}
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>

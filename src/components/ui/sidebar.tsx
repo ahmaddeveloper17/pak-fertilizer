@@ -195,7 +195,7 @@ function SidebarMenuButton({
     <Comp
       data-active={isActive}
       className={cn(
-        "peer/menu-button flex w-full items-center gap-2.5 overflow-hidden rounded-md p-2 text-left text-sm outline-none transition-colors",
+        "peer/menu-button flex w-full items-center gap-2.5 overflow-hidden rounded-md p-2 text-left text-sm outline-none transition-colors group-data-[state=collapsed]/sidebar-wrapper:justify-center",
         "text-sidebar-foreground/80 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
         "data-[active=true]:bg-sidebar-primary data-[active=true]:text-sidebar-primary-foreground data-[active=true]:font-medium",
         className

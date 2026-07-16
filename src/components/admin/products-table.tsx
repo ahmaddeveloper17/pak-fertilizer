@@ -111,15 +111,15 @@ export function ProductsTable({ initialProducts }: { initialProducts: AdminProdu
         </Select>
       </div>
 
-      <div className="rounded-lg border bg-card">
+      <div className="overflow-x-auto rounded-lg border border-ink/10 bg-wheat-dim shadow-sm">
         <Table>
           <TableHeader>
-            <TableRow>
+            <TableRow className="border-b-ink/10 bg-forest/5">
               <TableHead className="w-14"></TableHead>
-              <TableHead>Name</TableHead>
-              <TableHead>Category</TableHead>
-              <TableHead>Price</TableHead>
-              <TableHead>Status</TableHead>
+              <TableHead className="text-xs font-semibold uppercase tracking-wider text-forest">Name</TableHead>
+              <TableHead className="text-xs font-semibold uppercase tracking-wider text-forest">Category</TableHead>
+              <TableHead className="text-xs font-semibold uppercase tracking-wider text-forest">Price</TableHead>
+              <TableHead className="text-xs font-semibold uppercase tracking-wider text-forest">Status</TableHead>
               <TableHead className="w-10"></TableHead>
             </TableRow>
           </TableHeader>
@@ -133,7 +133,7 @@ export function ProductsTable({ initialProducts }: { initialProducts: AdminProdu
               </TableRow>
             )}
             {filtered.map((product) => (
-              <TableRow key={product._id}>
+              <TableRow key={product._id} className="border-b-ink/5 hover:bg-forest/5">
                 <TableCell>
                   <div className="relative size-10 overflow-hidden rounded-md border bg-secondary">
                     {product.images[0] && (

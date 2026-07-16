@@ -3,8 +3,9 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Leaf, Menu, Phone, X } from "lucide-react";
-
+import Image from "next/image";
+import { Menu, Phone, X } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -20,15 +21,17 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-forest/995 text-wheat shadow-sm backdrop-blur-xl supports-[backdrop-filter]:bg-forest/70">
+    <header className="relative sticky top-0 z-50 bg-forest text-wheat shadow-sm">
+      {/* Soil accent line */}
+      <div className="h-0.5 bg-gradient-to-r from-soil/40 via-amber to-soil/40" />
       <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 md:px-6">
         {/* Logo */}
         <Link
           href="/"
           className="flex items-center gap-3 transition-opacity hover:opacity-90"
         >
-          <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-amber text-ink shadow-lg">
-            <Leaf className="h-5 w-5" />
+          <div className="relative h-10 w-10 overflow-hidden rounded-2xl shadow-lg">
+            <Image src="/logo.jpeg" alt="Pak Fertilizer" fill className="object-cover" />
           </div>
 
           <div>
@@ -87,58 +90,82 @@ export function SiteHeader() {
           aria-label="Toggle menu"
           className="rounded-xl border border-white/10 bg-white/5 p-2 transition-colors hover:bg-white/10 md:hidden"
         >
-          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          <motion.div
+            animate={{ rotate: open ? 90 : 0 }}
+            transition={{ duration: 0.2 }}
+          >
+            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </motion.div>
         </button>
       </div>
 
       {/* Mobile Menu */}
-      <div
-        className={cn(
-          "overflow-hidden border-t border-white/10 bg-forest/90 backdrop-blur-xl transition-all duration-300 md:hidden",
-          open ? "max-h-96 opacity-100" : "max-h-0 opacity-0",
-        )}
-      >
-        <nav className="space-y-2 px-4 py-4">
-          {navItems.map((item) => {
-            const active = pathname === item.href;
-
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setOpen(false)}
-                className={cn(
-                  "block rounded-xl px-4 py-3 text-sm font-medium transition-all",
-                  active
-                    ? "bg-amber text-ink"
-                    : "text-wheat/80 hover:bg-white/10 hover:text-white",
-                )}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
-
-          <div className="pt-2">
-            <Button
-              asChild
-              className="w-full rounded-xl bg-amber text-ink hover:bg-amber/90"
-            >
-              <Link href="/contact" onClick={() => setOpen(false)}>
-                Get In Touch
-              </Link>
-            </Button>
-          </div>
-
-          <a
-            href="tel:+923000000000"
-            className="flex items-center justify-center gap-2 pt-4 text-sm text-wheat/70"
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.3, ease: "easeInOut" }}
+            className="absolute left-0 right-0 top-full overflow-hidden border-t border-white/10 bg-forest/95 backdrop-blur-xl md:hidden"
           >
-            <Phone className="h-4 w-4" />
-            +92 300 0000000
-          </a>
-        </nav>
-      </div>
+            <nav className="space-y-2 px-4 py-4">
+              {navItems.map((item, i) => {
+                const active = pathname === item.href;
+
+                return (
+                  <motion.div
+                    key={item.href}
+                    initial={{ opacity: 0, x: -16 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: i * 0.06, duration: 0.3 }}
+                  >
+                    <Link
+                      href={item.href}
+                      onClick={() => setOpen(false)}
+                      className={cn(
+                        "block rounded-xl px-4 py-3 text-sm font-medium transition-all",
+                        active
+                          ? "bg-amber text-ink"
+                          : "text-wheat/80 hover:bg-white/10 hover:text-white",
+                      )}
+                    >
+                      {item.label}
+                    </Link>
+                  </motion.div>
+                );
+              })}
+
+              <motion.div
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.24, duration: 0.3 }}
+                className="pt-2"
+              >
+                <Button
+                  asChild
+                  className="w-full rounded-xl bg-amber text-ink hover:bg-amber/90"
+                >
+                  <Link href="/contact" onClick={() => setOpen(false)}>
+                    Get In Touch
+                  </Link>
+                </Button>
+              </motion.div>
+
+              <motion.a
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.3, duration: 0.3 }}
+                href="tel:+923000000000"
+                className="flex items-center justify-center gap-2 pt-4 text-sm text-wheat/70"
+              >
+                <Phone className="h-4 w-4" />
+                +92 300 0000000
+              </motion.a>
+            </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

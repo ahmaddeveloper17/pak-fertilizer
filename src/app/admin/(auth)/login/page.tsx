@@ -1,8 +1,9 @@
 "use client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import Image from "next/image";
 import { signIn } from "next-auth/react";
-import { Leaf } from "lucide-react";
+import { Lock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -40,19 +41,46 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <div className="flex min-h-svh w-full items-center justify-center bg-forest px-4">
-      <Card className="w-full p-2 py-3 max-w-sm border-forest-light">
+    <div className="relative flex min-h-svh w-full items-center justify-center overflow-hidden px-4">
+      {/* Background image */}
+      <Image
+        src="/hero-img.jpg"
+        alt=""
+        fill
+        priority
+        className="object-cover"
+      />
+      <div className="absolute inset-0 bg-ink/70" />
+
+      {/* Furrow texture */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 opacity-[0.06]"
+        style={{
+          backgroundImage:
+            "repeating-linear-gradient(90deg, transparent 0px, transparent 28px, rgba(255,255,255,0.03) 28px, rgba(255,255,255,0.03) 29px)",
+        }}
+      />
+
+      {/* Soil accent line */}
+      <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-soil/40 via-amber to-soil/40" />
+
+      <Card className="relative w-full max-w-sm border-wheat/10 bg-forest/80 p-2 py-3 shadow-2xl backdrop-blur-xl">
         <CardHeader className="items-center text-center">
-          <div className="mb-2 flex size-11 items-center justify-center rounded-full bg-amber text-ink">
-            <Leaf className="size-5" />
+          <div className="mb-3 flex size-14 items-center justify-center rounded-2xl bg-amber shadow-lg">
+            <Lock className="size-6 text-ink" />
           </div>
-          <CardTitle className="text-2xl">Pak Fertilizer Admin</CardTitle>
-          <CardDescription>Sign in to manage products</CardDescription>
+          <CardTitle className="text-2xl text-wheat">Admin Login</CardTitle>
+          <CardDescription className="text-wheat/60">
+            Sign in to manage products
+          </CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit} className="grid gap-4">
             <div className="grid gap-1.5">
-              <Label htmlFor="email">Email</Label>
+              <Label htmlFor="email" className="text-wheat/80">
+                Email
+              </Label>
               <Input
                 id="email"
                 type="email"
@@ -60,10 +88,13 @@ export default function AdminLoginPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="@pakfer.com"
+                className="border-wheat/15 bg-wheat/5 text-wheat placeholder:text-wheat/40 focus:border-amber"
               />
             </div>
             <div className="grid gap-1.5">
-              <Label htmlFor="password">Password</Label>
+              <Label htmlFor="password" className="text-wheat/80">
+                Password
+              </Label>
               <Input
                 id="password"
                 type="password"
@@ -71,12 +102,12 @@ export default function AdminLoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
+                className="border-wheat/15 bg-wheat/5 text-wheat placeholder:text-wheat/40 focus:border-amber"
               />
             </div>
             <Button
               type="submit"
-              variant="accent"
-              className="mt-2"
+              className="mt-2 w-full bg-amber text-ink hover:bg-amber/90"
               disabled={loading}
             >
               {loading ? "Signing in..." : "Sign in"}

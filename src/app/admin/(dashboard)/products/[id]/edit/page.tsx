@@ -3,7 +3,7 @@ import { connectDB } from "@/lib/mongodb";
 import Product from "@/models/Product";
 import { ProductForm, type ProductFormInitialValues } from "@/components/admin/product-form";
 
-export const dynamic = "force-dynamic";
+
 
 export default async function EditProductPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -32,7 +32,7 @@ export default async function EditProductPage({ params }: { params: Promise<{ id
   return (
     <div className="grid gap-6">
       <div>
-        <h1 className="text-2xl font-display font-semibold">Edit product</h1>
+        <h1 className="text-2xl font-display font-semibold text-ink">Edit product</h1>
         <p className="text-sm text-muted-foreground">{product.name}</p>
       </div>
       <ProductForm initial={initial} />

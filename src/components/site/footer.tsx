@@ -1,6 +1,8 @@
 import Link from "next/link";
-import { Leaf, MapPin, Mail, Phone } from "lucide-react";
+import Image from "next/image";
+import { MapPin, Mail, Phone } from "lucide-react";
 import { PRODUCT_CATEGORIES } from "@/lib/constants";
+import { Reveal } from "@/components/animations/reveal";
 
 function FacebookIcon(props: React.SVGProps<SVGSVGElement>) {
   return (
@@ -35,120 +37,127 @@ export function SiteFooter() {
       <div className="absolute -top-32 left-0 h-72 w-72 rounded-full bg-emerald-500/10 blur-3xl" />
       <div className="absolute -bottom-32 right-0 h-72 w-72 rounded-full bg-amber/10 blur-3xl" />
 
-      <div className="relative mx-auto max-w-7xl px-4 py-16 md:px-6">
-        <div className="grid gap-12 md:grid-cols-[1.6fr_1fr_1fr_1.2fr]">
-          {/* Brand */}
-          <div>
-            <Link href="/" className="flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-amber text-ink shadow-lg">
-                <Leaf className="h-5 w-5" />
+      <div className="relative mx-auto max-w-7xl px-4 py-6 md:py-10 md:px-6">
+        <Reveal>
+          <div className="grid gap-8 md:gap-12 md:grid-cols-[1.6fr_1fr_1fr_1.2fr]">
+            {/* Brand */}
+            <div>
+              <Link href="/" className="flex items-center gap-3">
+                <div className="relative h-11 w-11 overflow-hidden rounded-2xl shadow-lg">
+                  <Image
+                    src="/logo.jpeg"
+                    alt="Pak Fertilizer"
+                    fill
+                    className="object-cover"
+                  />
+                </div>
+
+                <div>
+                  <h3 className="font-display text-xl font-semibold text-white">
+                    Pak Fertilizer
+                  </h3>
+                  <p className="text-xs uppercase tracking-[0.25em] text-wheat/50">
+                    Agriculture Solutions
+                  </p>
+                </div>
+              </Link>
+
+              <p className="mt-5 max-w-sm text-sm leading-7 text-wheat/65">
+                Supplying premium fertilizers and crop protection solutions
+                across Pakistan with trusted quality, expert guidance, and
+                reliable service.
+              </p>
+
+              <div className="mt-6 flex gap-3">
+                {[FacebookIcon, InstagramIcon].map((Icon, i) => (
+                  <a
+                    key={i}
+                    href="#"
+                    className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 transition-all duration-300 hover:-translate-y-1 hover:border-amber hover:bg-amber hover:text-ink"
+                  >
+                    <Icon className="h-4 w-4" />
+                  </a>
+                ))}
               </div>
+            </div>
 
-              <div>
-                <h3 className="font-display text-xl font-semibold text-white">
-                  Pak Fertilizer
-                </h3>
-                <p className="text-xs uppercase tracking-[0.25em] text-wheat/50">
-                  Agriculture Solutions
-                </p>
-              </div>
-            </Link>
+            {/* Quick Links */}
+            <div>
+              <h4 className="mb-5 text-sm font-semibold uppercase tracking-widest text-white">
+                Quick Links
+              </h4>
 
-            <p className="mt-5 max-w-sm text-sm leading-7 text-wheat/65">
-              Supplying premium fertilizers and crop protection solutions across
-              Pakistan with trusted quality, expert guidance, and reliable
-              service.
-            </p>
+              <ul className="space-y-3 text-sm">
+                {[
+                  ["Home", "/"],
+                  ["About", "/about"],
+                  ["Products", "/products"],
+                  ["Contact", "/contact"],
+                ].map(([label, href]) => (
+                  <li key={label}>
+                    <Link
+                      href={href}
+                      className="text-wheat/65 transition-colors hover:text-amber"
+                    >
+                      {label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-            <div className="mt-6 flex gap-3">
-              {[FacebookIcon, InstagramIcon].map((Icon, i) => (
-                <a
-                  key={i}
-                  href="#"
-                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 transition-all duration-300 hover:-translate-y-1 hover:border-amber hover:bg-amber hover:text-ink"
-                >
-                  <Icon className="h-4 w-4" />
-                </a>
-              ))}
+            {/* Categories */}
+            <div>
+              <h4 className="mb-5 text-sm font-semibold uppercase tracking-widest text-white">
+                Categories
+              </h4>
+
+              <ul className="space-y-3 text-sm">
+                {PRODUCT_CATEGORIES.map((category) => (
+                  <li key={category}>
+                    <Link
+                      href={`/products?category=${category}`}
+                      className="text-wheat/65 transition-colors hover:text-amber"
+                    >
+                      {category}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Contact */}
+            <div>
+              <h4 className="mb-5 text-sm font-semibold uppercase tracking-widest text-white">
+                Contact
+              </h4>
+
+              <ul className="space-y-4 text-sm text-wheat/65">
+                <li className="flex items-start gap-3">
+                  <MapPin className="mt-1 h-5 w-5 text-amber" />
+                  <span>Multan, Punjab, Pakistan</span>
+                </li>
+
+                <li className="flex items-center gap-3">
+                  <Phone className="h-5 w-5 text-amber" />
+                  <a href="tel:+923000000000" className="hover:text-amber">
+                    +92 300 0000000
+                  </a>
+                </li>
+
+                <li className="flex items-center gap-3">
+                  <Mail className="h-5 w-5 text-amber" />
+                  <a href="mailto:info@pakfer.com" className="hover:text-amber">
+                    info@pakfertilizer.com
+                  </a>
+                </li>
+              </ul>
             </div>
           </div>
-
-          {/* Quick Links */}
-          <div>
-            <h4 className="mb-5 text-sm font-semibold uppercase tracking-widest text-white">
-              Quick Links
-            </h4>
-
-            <ul className="space-y-3 text-sm">
-              {[
-                ["Home", "/"],
-                ["About", "/about"],
-                ["Products", "/products"],
-                ["Contact", "/contact"],
-              ].map(([label, href]) => (
-                <li key={label}>
-                  <Link
-                    href={href}
-                    className="text-wheat/65 transition-colors hover:text-amber"
-                  >
-                    {label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Categories */}
-          <div>
-            <h4 className="mb-5 text-sm font-semibold uppercase tracking-widest text-white">
-              Categories
-            </h4>
-
-            <ul className="space-y-3 text-sm">
-              {PRODUCT_CATEGORIES.map((category) => (
-                <li key={category}>
-                  <Link
-                    href={`/products?category=${category}`}
-                    className="text-wheat/65 transition-colors hover:text-amber"
-                  >
-                    {category}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Contact */}
-          <div>
-            <h4 className="mb-5 text-sm font-semibold uppercase tracking-widest text-white">
-              Contact
-            </h4>
-
-            <ul className="space-y-4 text-sm text-wheat/65">
-              <li className="flex items-start gap-3">
-                <MapPin className="mt-1 h-5 w-5 text-amber" />
-                <span>Multan, Punjab, Pakistan</span>
-              </li>
-
-              <li className="flex items-center gap-3">
-                <Phone className="h-5 w-5 text-amber" />
-                <a href="tel:+923000000000" className="hover:text-amber">
-                  +92 300 0000000
-                </a>
-              </li>
-
-              <li className="flex items-center gap-3">
-                <Mail className="h-5 w-5 text-amber" />
-                <a href="mailto:info@zamoraag.com" className="hover:text-amber">
-                  info@zamoraag.com
-                </a>
-              </li>
-            </ul>
-          </div>
-        </div>
+        </Reveal>
 
         {/* Bottom */}
-        <div className="mt-2 flex flex-col items-center justify-between gap-4 border-t border-white/10 text-sm text-wheat/50 md:flex-row">
+        <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 pb-2 text-sm text-wheat/50 md:flex-row">
           <p>
             © {new Date().getFullYear()} Pak Fertilizer Pvt. Ltd. All rights
             reserved.
