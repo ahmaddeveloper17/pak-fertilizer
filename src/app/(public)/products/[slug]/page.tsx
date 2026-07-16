@@ -10,8 +10,6 @@ import { NutrientRing } from "@/components/site/nutrient-ring";
 import { Reveal } from "@/components/animations/reveal";
 import { StaggerContainer, StaggerItem } from "@/components/animations/stagger";
 
-
-
 export default async function ProductDetailPage({
   params,
 }: {
@@ -32,11 +30,11 @@ export default async function ProductDetailPage({
         <div className="grid gap-10 md:grid-cols-2">
           {/* Gallery */}
           <div className="grid gap-3">
-            <div className="relative aspect-square overflow-hidden rounded-xl border bg-wheat-dim">
+            <div className="relative aspect-square overflow-hidden rounded-md border border-hairline-soft bg-brand-warm">
               {product.images?.[0] ? (
                 <Image src={product.images[0]} alt={product.name} fill className="object-cover" priority />
               ) : (
-                <div className="flex h-full items-center justify-center text-soil/40">
+                <div className="flex h-full items-center justify-center text-mute-soft">
                   <Sprout className="size-16" />
                 </div>
               )}
@@ -45,7 +43,7 @@ export default async function ProductDetailPage({
               <StaggerContainer className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                 {product.images.slice(1).map((img: string) => (
                   <StaggerItem key={img}>
-                    <div className="relative aspect-square overflow-hidden rounded-md border">
+                    <div className="relative aspect-square overflow-hidden rounded-md border border-hairline-soft">
                       <Image src={img} alt={product.name} fill className="object-cover" />
                     </div>
                   </StaggerItem>
@@ -56,36 +54,36 @@ export default async function ProductDetailPage({
 
           {/* Details */}
           <div>
-            <Badge variant="secondary">{product.category}</Badge>
-            <h1 className="mt-3 font-display text-3xl font-semibold">{product.name}</h1>
+            <Badge variant="category">{product.category}</Badge>
+            <h1 className="mt-3 font-display text-3xl font-semibold text-ink-soft">{product.name}</h1>
             {product.composition && (
-              <p className="mt-2 text-sm text-muted-foreground">{product.composition}</p>
+              <p className="mt-2 text-sm text-body-muted">{product.composition}</p>
             )}
 
             <div className="mt-4 flex items-center gap-2">
               {product.inStock ? (
-                <>
-                  <CheckCircle2 className="size-4 text-leaf" />
-                  <span className="text-sm font-medium text-leaf">In stock</span>
-                </>
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-brand px-3 py-0.5 text-xs font-medium text-brand">
+                  <CheckCircle2 className="size-3.5" />
+                  In stock
+                </span>
               ) : (
-                <>
-                  <XCircle className="size-4 text-destructive" />
-                  <span className="text-sm font-medium text-destructive">Out of stock</span>
-                </>
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-danger px-3 py-0.5 text-xs font-medium text-danger">
+                  <XCircle className="size-3.5" />
+                  Out of stock
+                </span>
               )}
             </div>
 
             {product.description && (
-              <p className="mt-5 leading-relaxed text-foreground/80">{product.description}</p>
+              <p className="mt-5 leading-relaxed text-body-muted">{product.description}</p>
             )}
 
             {(product.npk?.n || product.npk?.p || product.npk?.k) && (
-              <div className="mt-6 flex items-center gap-4 rounded-xl border bg-card p-4">
+              <div className="mt-6 flex items-center gap-4 rounded-md border border-hairline-soft bg-canvas p-4">
                 <NutrientRing n={product.npk?.n} p={product.npk?.p} k={product.npk?.k} size={64} />
                 <div className="grid gap-1 text-sm">
-                  <p className="font-medium">NPK composition</p>
-                  <div className="flex gap-4 font-mono text-xs text-muted-foreground">
+                  <p className="font-medium text-ink-soft">NPK composition</p>
+                  <div className="flex gap-4 font-mono text-xs text-body-muted">
                     <span>N: {product.npk?.n ?? "–"}%</span>
                     <span>P: {product.npk?.p ?? "–"}%</span>
                     <span>K: {product.npk?.k ?? "–"}%</span>
@@ -96,7 +94,7 @@ export default async function ProductDetailPage({
 
             {product.cropSuitability && product.cropSuitability.length > 0 && (
               <div className="mt-6">
-                <p className="mb-2 text-sm font-medium">Suitable for</p>
+                <p className="mb-2 text-sm font-medium text-ink-soft">Suitable for</p>
                 <div className="flex flex-wrap gap-1.5">
                   {product.cropSuitability.map((crop: string) => (
                     <Badge key={crop} variant="outline">
@@ -111,7 +109,7 @@ export default async function ProductDetailPage({
             <div className="mt-6 grid grid-cols-2 gap-4">
               {product.availableSizes?.length > 0 && (
                 <div>
-                  <p className="mb-2 text-sm font-medium">Available sizes</p>
+                  <p className="mb-2 text-sm font-medium text-ink-soft">Available sizes</p>
                   <div className="flex flex-wrap gap-1.5">
                     {product.availableSizes.map((size: string) => (
                       <Badge key={size} variant="outline">
@@ -124,7 +122,7 @@ export default async function ProductDetailPage({
 
               {product.packaging?.length > 0 && (
                 <div>
-                  <p className="mb-2 text-sm font-medium">Packaging</p>
+                  <p className="mb-2 text-sm font-medium text-ink-soft">Packaging</p>
                   <div className="flex flex-wrap gap-1.5">
                     {product.packaging.map((pkg: string) => (
                       <Badge key={pkg} variant="outline">
@@ -137,7 +135,7 @@ export default async function ProductDetailPage({
             </div>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Button asChild size="lg" className="flex-1 rounded-xl bg-amber text-ink hover:bg-amber/90">
+              <Button asChild size="lg" className="flex-1">
                 <a
                   href={`https://wa.me/923000000000?text=${whatsappMessage}`}
                   target="_blank"
@@ -148,7 +146,7 @@ export default async function ProductDetailPage({
                 </a>
               </Button>
 
-              <Button asChild variant="outline" size="lg" className="flex-1 rounded-xl">
+              <Button asChild variant="outline" size="lg" className="flex-1">
                 <Link href="/products">Back to catalog</Link>
               </Button>
             </div>

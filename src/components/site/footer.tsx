@@ -29,21 +29,14 @@ function InstagramIcon(props: React.SVGProps<SVGSVGElement>) {
 
 export function SiteFooter() {
   return (
-    <footer className="relative overflow-hidden bg-forest text-wheat">
-      {/* Top Accent */}
-      <div className="h-1 bg-gradient-to-r from-amber via-emerald-500 to-amber" />
-
-      {/* Background Glow */}
-      <div className="absolute -top-32 left-0 h-72 w-72 rounded-full bg-emerald-500/10 blur-3xl" />
-      <div className="absolute -bottom-32 right-0 h-72 w-72 rounded-full bg-amber/10 blur-3xl" />
-
-      <div className="relative mx-auto max-w-7xl px-4 py-6 md:py-10 md:px-6">
+    <footer className="border-t border-hairline-soft bg-canvas">
+      <div className="mx-auto max-w-7xl px-4 py-8 md:py-10 md:px-6">
         <Reveal>
           <div className="grid gap-8 md:gap-12 md:grid-cols-[1.6fr_1fr_1fr_1.2fr]">
             {/* Brand */}
             <div>
               <Link href="/" className="flex items-center gap-3">
-                <div className="relative h-11 w-11 overflow-hidden rounded-2xl shadow-lg">
+                <div className="relative h-11 w-11 overflow-hidden rounded-md">
                   <Image
                     src="/logo.jpeg"
                     alt="Pak Fertilizer"
@@ -53,16 +46,16 @@ export function SiteFooter() {
                 </div>
 
                 <div>
-                  <h3 className="font-display text-xl font-semibold text-white">
+                  <h3 className="text-sm font-semibold text-ink-soft">
                     Pak Fertilizer
                   </h3>
-                  <p className="text-xs uppercase tracking-[0.25em] text-wheat/50">
+                  <p className="text-xs text-body-muted">
                     Agriculture Solutions
                   </p>
                 </div>
               </Link>
 
-              <p className="mt-5 max-w-sm text-sm leading-7 text-wheat/65">
+              <p className="mt-5 max-w-sm text-sm leading-7 text-body-muted">
                 Supplying premium fertilizers and crop protection solutions
                 across Pakistan with trusted quality, expert guidance, and
                 reliable service.
@@ -73,7 +66,7 @@ export function SiteFooter() {
                   <a
                     key={i}
                     href="#"
-                    className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 transition-all duration-300 hover:-translate-y-1 hover:border-amber hover:bg-amber hover:text-ink"
+                    className="flex h-10 w-10 items-center justify-center rounded-md border border-hairline-soft transition-colors hover:bg-brand-warm hover:text-body"
                   >
                     <Icon className="h-4 w-4" />
                   </a>
@@ -83,7 +76,7 @@ export function SiteFooter() {
 
             {/* Quick Links */}
             <div>
-              <h4 className="mb-5 text-sm font-semibold uppercase tracking-widest text-white">
+              <h4 className="mb-5 text-sm font-semibold text-ink-soft">
                 Quick Links
               </h4>
 
@@ -97,7 +90,7 @@ export function SiteFooter() {
                   <li key={label}>
                     <Link
                       href={href}
-                      className="text-wheat/65 transition-colors hover:text-amber"
+                      className="text-body-muted transition-colors hover:text-brand"
                     >
                       {label}
                     </Link>
@@ -108,7 +101,7 @@ export function SiteFooter() {
 
             {/* Categories */}
             <div>
-              <h4 className="mb-5 text-sm font-semibold uppercase tracking-widest text-white">
+              <h4 className="mb-5 text-sm font-semibold text-ink-soft">
                 Categories
               </h4>
 
@@ -117,7 +110,7 @@ export function SiteFooter() {
                   <li key={category}>
                     <Link
                       href={`/products?category=${category}`}
-                      className="text-wheat/65 transition-colors hover:text-amber"
+                      className="text-body-muted transition-colors hover:text-brand"
                     >
                       {category}
                     </Link>
@@ -128,26 +121,26 @@ export function SiteFooter() {
 
             {/* Contact */}
             <div>
-              <h4 className="mb-5 text-sm font-semibold uppercase tracking-widest text-white">
+              <h4 className="mb-5 text-sm font-semibold text-ink-soft">
                 Contact
               </h4>
 
-              <ul className="space-y-4 text-sm text-wheat/65">
+              <ul className="space-y-4 text-sm text-body-muted">
                 <li className="flex items-start gap-3">
-                  <MapPin className="mt-1 h-5 w-5 text-amber" />
+                  <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-brand" />
                   <span>Multan, Punjab, Pakistan</span>
                 </li>
 
                 <li className="flex items-center gap-3">
-                  <Phone className="h-5 w-5 text-amber" />
-                  <a href="tel:+923000000000" className="hover:text-amber">
+                  <Phone className="h-5 w-5 shrink-0 text-brand" />
+                  <a href="tel:+923000000000" className="hover:text-brand">
                     +92 300 0000000
                   </a>
                 </li>
 
                 <li className="flex items-center gap-3">
-                  <Mail className="h-5 w-5 text-amber" />
-                  <a href="mailto:info@pakfer.com" className="hover:text-amber">
+                  <Mail className="h-5 w-5 shrink-0 text-brand" />
+                  <a href="mailto:info@pakfer.com" className="hover:text-brand">
                     info@pakfertilizer.com
                   </a>
                 </li>
@@ -157,19 +150,19 @@ export function SiteFooter() {
         </Reveal>
 
         {/* Bottom */}
-        <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 pb-2 text-sm text-wheat/50 md:flex-row">
+        <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-hairline-soft pt-6 text-xs text-body-muted md:flex-row">
           <p>
-            © {new Date().getFullYear()} Pak Fertilizer Pvt. Ltd. All rights
+            &copy; {new Date().getFullYear()} Pak Fertilizer Pvt. Ltd. All rights
             reserved.
           </p>
 
           <div className="flex gap-6">
-            <Link href="/privacy" className="hover:text-amber">
+            <Link href="/privacy" className="hover:text-brand">
               Privacy Policy
             </Link>
 
-            <Link href="/terms" className="hover:text-amber">
-              Terms & Conditions
+            <Link href="/terms" className="hover:text-brand">
+              Terms &amp; Conditions
             </Link>
           </div>
         </div>

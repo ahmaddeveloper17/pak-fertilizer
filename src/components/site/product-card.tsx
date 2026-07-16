@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight, Sprout } from "lucide-react";
+import { Sprout } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 
 export type PublicProduct = {
@@ -18,94 +18,52 @@ export type PublicProduct = {
 export function ProductCard({ product }: { product: PublicProduct }) {
   return (
     <Link href={`/products/${product.slug}`} className="group block h-full">
-      <article className="overflow-hidden rounded-2xl border border-ink/10 bg-card transition-all duration-300 hover:-translate-y-1 hover:border-primary/20 hover:shadow-xl">
+      <article className="flex h-full flex-col overflow-hidden rounded-md border border-hairline-soft bg-canvas transition-all hover:border-brand/20 hover:shadow-sm">
         {/* Image */}
-        <div className="relative aspect-square overflow-hidden bg-wheat-dim">
+        <div className="relative aspect-square overflow-hidden bg-brand-warm">
           {product.images[0] ? (
             <Image
               src={product.images[0]}
               alt={product.name}
               fill
               sizes="(max-width:768px) 50vw, 25vw"
-              className="object-cover transition-transform duration-500 group-hover:scale-110"
+              className="object-cover transition-transform duration-300 group-hover:scale-105"
             />
           ) : (
-            <div className="flex h-full items-center justify-center text-ink/30">
+            <div className="flex h-full items-center justify-center text-mute-soft">
               <Sprout className="size-12" />
             </div>
           )}
-
-          {/* Gradient Overlay */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-
-          {/* Category */}
-          <Badge className="absolute left-3 top-3 rounded-full bg-wheat/90 text-ink backdrop-blur">
-            {product.category}
-          </Badge>
-
-          {/* Stock */}
-          {!product.inStock && (
-            <Badge
-              variant="destructive"
-              className="absolute right-3 top-3 rounded-full"
-            >
-              Out of Stock
-            </Badge>
-          )}
-
-          {/* Hover Arrow */}
-          <div className="absolute bottom-3 right-3 flex h-10 w-10 translate-y-3 items-center justify-center rounded-full bg-wheat/90 opacity-0 shadow-lg backdrop-blur transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-            <ArrowUpRight className="h-5 w-5" />
-          </div>
         </div>
 
         {/* Content */}
-        <div className="flex items-center justify-between p-4">
-          <div className="min-w-0 flex-1">
-            <h3 className="truncate text-base font-semibold text-ink transition-colors group-hover:text-primary">
+        <div className="flex flex-1 flex-col gap-2 p-3">
+          <div className="flex items-start justify-between gap-2">
+            <h3 className="line-clamp-1 text-sm font-semibold text-ink-soft transition-colors group-hover:text-brand">
               {product.name}
             </h3>
-
-            {product.composition && (
-              <p className="mt-1 line-clamp-1 text-sm text-muted-foreground">
-                {product.composition}
-              </p>
+            {product.inStock ? (
+              <span className="shrink-0 rounded-full border border-brand px-2 py-0.5 text-[10px] font-medium text-brand">
+                In stock
+              </span>
+            ) : (
+              <span className="shrink-0 rounded-full border border-danger px-2 py-0.5 text-[10px] font-medium text-danger">
+                Out of stock
+              </span>
             )}
           </div>
 
-          {product.npk && (product.npk.n || product.npk.p || product.npk.k) && (
-            <div className="ml-4 flex shrink-0 gap-2">
-              {[
-                {
-                  label: "N",
-                  value: product.npk.n,
-                  color: "bg-emerald-50 text-emerald-700 border-emerald-200",
-                },
-                {
-                  label: "P",
-                  value: product.npk.p,
-                  color: "bg-amber-50 text-amber-700 border-amber-200",
-                },
-                {
-                  label: "K",
-                  value: product.npk.k,
-                  color: "bg-violet-50 text-violet-700 border-violet-200",
-                },
-              ].map((item) => (
-                <div
-                  key={item.label}
-                  className={`flex h-8 w-8 flex-col items-center justify-center rounded-xl border transition-all duration-300 group-hover:scale-105 ${item.color}`}
-                >
-                  <span className="text-[9px] font-semibold uppercase leading-none">
-                    {item.label}
-                  </span>
-                  <span className="mt-0.5 text-sm font-bold leading-none">
-                    {item.value ?? "-"}
-                  </span>
-                </div>
-              ))}
-            </div>
+          {product.composition && (
+            <p className="line-clamp-1 text-xs text-body-muted">
+              {product.composition}
+            </p>
           )}
+
+          <div className="mt-auto flex items-center gap-2">
+            <span className="rounded-sm bg-brand-warm px-2 py-0.5 text-[10px] text-body">
+              {product.category}
+            </span>
+          </div>
         </div>
       </article>
     </Link>

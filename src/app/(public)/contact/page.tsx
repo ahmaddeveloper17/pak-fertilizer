@@ -11,10 +11,9 @@ export default function ContactPage() {
     <section>
       {/* Hero */}
       <Reveal>
-        <section className="bg-forest py-16 text-wheat">
+        <section className="bg-brand-deep py-16 text-white">
           <div className="mx-auto max-w-3xl px-4 py-8 text-center md:px-6">
-            <span className="inline-flex items-center gap-2 rounded-full border border-wheat/20 bg-wheat/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-wheat">
-              <span className="h-1.5 w-1.5 rounded-full bg-amber" />
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.25em] text-white/70">
               Contact Us
             </span>
 
@@ -22,7 +21,7 @@ export default function ContactPage() {
               Get In Touch
             </h1>
 
-            <p className="mx-auto mt-4 max-w-2xl text-wheat/80">
+            <p className="mx-auto mt-4 max-w-2xl text-white/70">
               Questions about stock availability, pricing, or crop
               recommendations? Our team is here to help.
             </p>
@@ -34,7 +33,7 @@ export default function ContactPage() {
         <div className="grid gap-8 md:grid-cols-5">
           {/* Form */}
           <Reveal className="md:col-span-3" delay={0.1}>
-            <Card className="rounded-2xl border border-ink/10 shadow-lg">
+            <Card>
               <CardContent className="p-6">
                 <ContactForm />
               </CardContent>
@@ -53,15 +52,15 @@ export default function ContactPage() {
 
                 return (
                   <StaggerItem key={item.title}>
-                    <Card className="group rounded-xl border border-ink/10 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+                    <Card className="group transition-all hover:shadow-sm">
                       <CardContent className="flex items-center gap-4 p-5">
-                        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-leaf/10 text-leaf transition-transform group-hover:scale-110">
+                        <div className="flex h-12 w-12 items-center justify-center rounded-md bg-brand/10 text-brand transition-colors group-hover:bg-brand group-hover:text-white">
                           <Icon className="h-5 w-5" />
                         </div>
 
                         <div>
-                          <p className="text-sm text-muted-foreground">{item.title}</p>
-                          <p className="font-semibold text-ink">{item.value}</p>
+                          <p className="text-sm text-body-muted">{item.title}</p>
+                          <p className="font-semibold text-body">{item.value}</p>
                         </div>
                       </CardContent>
                     </Card>
@@ -74,7 +73,7 @@ export default function ContactPage() {
               <Link
                 href="https://wa.me/923000000000"
                 target="_blank"
-                className="flex items-center justify-center gap-3 rounded-xl bg-[#25D366] px-5 py-4 font-medium text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+                className="flex items-center justify-center gap-3 rounded-capsule bg-[#25D366] px-5 py-4 font-medium text-white shadow-sm transition-all hover:opacity-90"
               >
                 <MessageCircle className="h-5 w-5" />
                 Chat on WhatsApp
