@@ -157,7 +157,7 @@
   --radius-full: 999px;
 
   --font-sans: var(--font-instacart);
-  --font-display: var(--font-instacart);
+  --font-display: "DynaPuff", cursive;
   --font-mono: var(--font-instacart);
 
   /* Backward-compatible aliases for admin pages */
@@ -181,6 +181,6 @@
     @apply bg-canvas text-body font-sans antialiased;
   }
   h1, h2, h3, h4 {
-    @apply font-display;
+    font-family: var(--font-display);
   }
 }
